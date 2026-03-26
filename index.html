@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GST Health Checker 2026 — AI Powered Compliance Intelligence</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0e1a;
+    --card: #111827;
+    --card2: #0f172a;
+    --border: rgba(59,130,246,0.15);
+    --blue: #3b82f6;
+    --green: #10b981;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --input-bg: #1e293b;
+    --input-border: #334155;
+    --glow-blue: 0 0 20px rgba(59,130,246,0.12);
+    --glow-green: 0 0 20px rgba(16,185,129,0.12);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    border-bottom: 1px solid rgba(59,130,246,0.3);
+    padding: 1.25rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  }
+
+  .header-left { display: flex; align-items: center; gap: 1rem; }
+  .header-logo {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--blue), #6366f1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.1rem; color: white;
+    box-shadow: 0 0 15px rgba(99,102,241,0.4);
+  }
+  header h1 {
+    font-size: 1.1rem; font-weight: 700;
+    background: linear-gradient(90deg, #e2e8f0, #93c5fd);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  header p { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
+
+  .header-badge {
+    background: rgba(16,185,129,0.15);
+    border: 1px solid rgba(16,185,129,0.3);
+    color: var(--green);
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+  /* NAV TABS */
+  .nav-tabs {
+    background: var(--card2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 0.9rem 1.1rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .nav-tab:hover { color: var(--text); background: rgba(59,130,246,0.05); }
+  .nav-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+  .tab-num {
+    background: rgba(59,130,246,0.15);
+    color: var(--blue);
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+
+  /* LAYOUT */
+  .app-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 3rem;
+  }
+
+  .main-content { min-width: 0; }
+
+  /* SECTION PANELS */
+  .section-panel { display: none; }
+  .section-panel.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--glow-blue);
+    transition: box-shadow 0.3s;
+  }
+  .card:hover { box-shadow: 0 0 30px rgba(59,130,246,0.18); }
+
+  .card-header {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .icon-blue { background: rgba(59,130,246,0.15); }
+  .icon-green { background: rgba(16,185,129,0.15); }
+  .icon-yellow { background: rgba(245,158,11,0.15); }
+  .icon-red { background: rgba(239,68,68,0.15); }
+  .icon-purple { background: rgba(139,92,246,0.15); }
+
+  .card-title { font-size: 1rem; font-weight: 600; color: var(--text); }
+  .card-subtitle { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+  /* FORM ELEMENTS */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: 1/-1; }
+
+  label { font-size: 0.78rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  input, select, textarea {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+  }
+  input.valid { border-color: var(--green); }
+  input.invalid { border-color: var(--red); }
+  select option { background: #1e293b; }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .input-hint { font-size: 0.72rem; color: var(--muted); margin-top: 0.25rem; }
+  .input-error { font-size: 0.72rem; color: var(--red); margin-top: 0.25rem; }
+  .input-success { font-size: 0.72rem; color: var(--green); margin-top: 0.25rem; }
+
+  /* STATUS BADGES */
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.3rem 0.75rem; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 600;
+  }
+  .badge-green { background: rgba(16,185,129,0.15); color: var(--green); border: 1px solid rgba(16,185,129,0.3); }
+  .badge-yellow { background: rgba(245,158,11,0.15); color: var(--yellow); border: 1px solid rgba(245,158,11,0.3); }
+  .badge-red { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+  .badge-blue { background: rgba(59,130,246,0.15); color: var(--blue); border: 1px solid rgba(59,130,246,0.3); }
+  .badge-purple { background: rgba(139,92,246,0.15); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3); }
+
+  /* RESULT BLOCKS */
+  .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .result-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem;
+    transition: all 0.3s;
+  }
+  .result-card.highlight-green { border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.05); }
+  .result-card.highlight-yellow { border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.05); }
+  .result-card.highlight-red { border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.05); }
+  .result-card.highlight-blue { border-color: rgba(59,130,246,0.4); background: rgba(59,130,246,0.05); }
+
+  .result-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; }
+  .result-value { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .result-desc { font-size: 0.75rem; color: var(--muted); }
+
+  /* DEADLINE CARDS */
+  .deadline-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .deadline-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .deadline-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .deadline-green::before { background: var(--green); }
+  .deadline-yellow::before { background: var(--yellow); }
+  .deadline-red::before { background: var(--red); }
+
+  .deadline-type { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .deadline-name { font-size: 0.9rem; font-weight: 700; margin: 0.2rem 0; }
+  .deadline-date { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.6rem; }
+  .deadline-countdown { font-size: 1.4rem; font-weight: 800; }
+  .deadline-label { font-size: 0.7rem; color: var(--muted); }
+  .deadline-penalty { font-size: 0.7rem; color: var(--red); margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+
+  /* PENALTY CALCULATOR */
+  .penalty-result {
+    background: rgba(239,68,68,0.08);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 1rem;
+  }
+  .penalty-total-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; }
+  .penalty-total { font-size: 2.5rem; font-weight: 800; color: var(--red); }
+  .penalty-words { font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem; font-style: italic; }
+  .penalty-breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; }
+  .penalty-item {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem;
+    text-align: center;
+  }
+  .penalty-item-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.25rem; }
+  .penalty-item-value { font-size: 1.05rem; font-weight: 700; }
+
+  /* ITC TABLE */
+  .itc-table-wrap { overflow-x: auto; }
+  .itc-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .itc-table th {
+    background: var(--card2);
+    padding: 0.65rem 0.9rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .itc-table td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid rgba(51,65,85,0.5);
+    vertical-align: middle;
+  }
+  .itc-table tr:last-child td { border-bottom: none; }
+  .itc-table tr:hover td { background: rgba(59,130,246,0.03); }
+  .itc-table input { padding: 0.45rem 0.6rem; font-size: 0.8rem; }
+
+  /* SCORECARD */
+  .score-layout { display: grid; grid-template-columns: 260px 1fr; gap: 1.5rem; align-items: start; }
+  .score-chart-wrap { position: relative; }
+  .score-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .score-number { font-size: 2.2rem; font-weight: 800; }
+  .score-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .score-items { display: flex; flex-direction: column; gap: 0.65rem; }
+  .score-item {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+  }
+  .score-item-label { flex: 1; font-size: 0.8rem; font-weight: 500; }
+  .score-bar-wrap { height: 6px; background: var(--input-border); border-radius: 3px; }
+  .score-bar { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+
+  .actions-list { margin-top: 1rem; }
+  .action-item {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .action-num {
+    width: 22px; height: 22px; min-width: 22px;
+    background: var(--blue);
+    border-radius: 50%;
+    font-size: 0.72rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .action-text { font-size: 0.82rem; }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: sticky;
+    top: 80px;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .sidebar-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem;
+    box-shadow: var(--glow-blue);
+  }
+  .sidebar-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--blue);
+    margin-bottom: 0.9rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .ref-item {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(51,65,85,0.5);
+    font-size: 0.75rem;
+    gap: 0.5rem;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-key { color: var(--muted); flex: 1; }
+  .ref-val { font-weight: 600; text-align: right; }
+  .ref-val.green { color: var(--green); }
+  .ref-val.yellow { color: var(--yellow); }
+  .ref-val.red { color: var(--red); }
+  .ref-val.blue { color: var(--blue); }
+
+  /* EXPORT BUTTON */
+  .export-btn {
+    background: linear-gradient(135deg, var(--blue), #6366f1);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    transition: opacity 0.2s, transform 0.1s;
+    font-family: inherit;
+  }
+  .export-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .export-btn:active { transform: translateY(0); }
+
+  /* ALERT BOXES */
+  .alert {
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    font-size: 0.82rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-top: 0.75rem;
+  }
+  .alert-icon { font-size: 1rem; flex-shrink: 0; }
+  .alert-red { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; }
+  .alert-yellow { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); color: #fde68a; }
+  .alert-green { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); color: #6ee7b7; }
+  .alert-blue { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); color: #93c5fd; }
+
+  /* ADD ROW BUTTON */
+  .add-row-btn {
+    background: rgba(59,130,246,0.1);
+    border: 1px dashed rgba(59,130,246,0.4);
+    color: var(--blue);
+    border-radius: 8px;
+    padding: 0.65rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+    font-family: inherit;
+    transition: all 0.2s;
+    margin-top: 0.75rem;
+  }
+  .add-row-btn:hover { background: rgba(59,130,246,0.2); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--border);
+    background: var(--card2);
+  }
+  footer span { color: var(--blue); }
+
+  /* SECTION DIVIDER */
+  .section-divider {
+    display: flex; align-items: center; gap: 1rem;
+    color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+    margin: 0.5rem 0;
+  }
+  .section-divider::before, .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ORDERED LIST STEPS */
+  .steps { list-style: none; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    display: flex; gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.82rem;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .steps li::before {
+    content: counter(step);
+    background: var(--blue);
+    color: white;
+    width: 20px; height: 20px; min-width: 20px;
+    border-radius: 50%;
+    font-size: 0.7rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+
+  /* PRINT STYLES */
+  @media print {
+    header, .nav-tabs, .sidebar, .export-btn, .add-row-btn, footer { display: none !important; }
+    .app-layout { display: block; padding: 0; }
+    .section-panel { display: block !important; }
+    .card { break-inside: avoid; margin-bottom: 1rem; box-shadow: none; border: 1px solid #ccc; }
+    body { background: white; color: black; }
+    .card { background: white; }
+    .result-card, .deadline-card, .score-item, .penalty-item { background: #f9f9f9; border: 1px solid #ddd; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .app-layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .score-layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    header { padding: 1rem; flex-wrap: wrap; gap: 0.75rem; }
+    .app-layout { padding: 1rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .result-grid { grid-template-columns: 1fr; }
+    .penalty-breakdown { grid-template-columns: 1fr; }
+    .deadline-grid { grid-template-columns: 1fr 1fr; }
+    header h1 { font-size: 0.9rem; }
+  }
+  @media (max-width: 480px) {
+    .deadline-grid { grid-template-columns: 1fr; }
+    .score-layout { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <div class="header-logo">GST</div>
+    <div>
+      <h1>GST Health Checker 2026 — AI Powered Compliance Intelligence</h1>
+      <p>Real-time GST compliance analysis for Indian businesses &middot; FY 2025-26 &middot; GST 2.0 Rules</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:0.75rem;flex-shrink:0;">
+    <div class="header-badge">
+      <div class="badge-dot"></div>
+      Live &middot; 27 Mar 2026
+    </div>
+    <button class="export-btn" style="width:auto;padding:0.45rem 1rem;" onclick="exportReport()">
+      &#8595; Export PDF
+    </button>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="showSection(0)"><span class="tab-num">1</span> Business Profile</div>
+  <div class="nav-tab" onclick="showSection(1)"><span class="tab-num">2</span> Eligibility Results</div>
+  <div class="nav-tab" onclick="showSection(2)"><span class="tab-num">3</span> Deadline Dashboard</div>
+  <div class="nav-tab" onclick="showSection(3)"><span class="tab-num">4</span> Penalty Calculator</div>
+  <div class="nav-tab" onclick="showSection(4)"><span class="tab-num">5</span> ITC Risk Checker</div>
+  <div class="nav-tab" onclick="showSection(5)"><span class="tab-num">6</span> Compliance Scorecard</div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="app-layout">
+  <div class="main-content">
+
+    <!-- SECTION 1: BUSINESS PROFILE -->
+    <div class="section-panel active" id="section-0">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-blue">&#127970;</div>
+          <div>
+            <div class="card-title">Business Profile</div>
+            <div class="card-subtitle">Enter your business details for instant GST health analysis</div>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>GSTIN</label>
+            <input type="text" id="gstin" maxlength="15" placeholder="22AAAAA0000A1Z5"
+              oninput="validateGSTIN(this)"
+              style="text-transform:uppercase;letter-spacing:0.1em;font-family:'Courier New',monospace;">
+            <div id="gstin-msg" class="input-hint">15-character GST Identification Number</div>
+          </div>
+          <div class="form-group">
+            <label>Business Name</label>
+            <input type="text" id="bizName" placeholder="Enter registered business name" oninput="updateAll()">
+          </div>
+          <div class="form-group">
+            <label>Annual Turnover</label>
+            <select id="turnover" onchange="updateAll()">
+              <option value="">&#8212; Select turnover range &#8212;</option>
+              <option value="below20L">Below &#8377;20 Lakh</option>
+              <option value="20L-40L">&#8377;20 Lakh &#8211; &#8377;40 Lakh</option>
+              <option value="40L-1.5Cr">&#8377;40 Lakh &#8211; &#8377;1.5 Crore</option>
+              <option value="1.5Cr-5Cr">&#8377;1.5 Crore &#8211; &#8377;5 Crore</option>
+              <option value="5Cr-10Cr">&#8377;5 Crore &#8211; &#8377;10 Crore</option>
+              <option value="above10Cr">Above &#8377;10 Crore</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Business Type</label>
+            <select id="bizType" onchange="updateAll()">
+              <option value="">&#8212; Select type &#8212;</option>
+              <option value="goods">Goods</option>
+              <option value="services">Services</option>
+              <option value="both">Both (Goods &amp; Services)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Filing Frequency</label>
+            <select id="filingFreq" onchange="updateAll()">
+              <option value="">&#8212; Select frequency &#8212;</option>
+              <option value="monthly">Monthly</option>
+              <option value="quarterly">Quarterly (QRMP)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>State / UT</label>
+            <select id="state" onchange="updateAll()">
+              <option value="">&#8212; Select state &#8212;</option>
+              <optgroup label="States">
+                <option value="AP">Andhra Pradesh</option>
+                <option value="AR">Arunachal Pradesh</option>
+                <option value="AS">Assam</option>
+                <option value="BR">Bihar</option>
+                <option value="CG">Chhattisgarh</option>
+                <option value="GA">Goa</option>
+                <option value="GJ">Gujarat</option>
+                <option value="HR">Haryana</option>
+                <option value="HP">Himachal Pradesh</option>
+                <option value="JH">Jharkhand</option>
+                <option value="KA">Karnataka</option>
+                <option value="KL">Kerala</option>
+                <option value="MP">Madhya Pradesh</option>
+                <option value="MH">Maharashtra</option>
+                <option value="MN">Manipur</option>
+                <option value="ML">Meghalaya</option>
+                <option value="MZ">Mizoram</option>
+                <option value="NL">Nagaland</option>
+                <option value="OD">Odisha</option>
+                <option value="PB">Punjab</option>
+                <option value="RJ">Rajasthan</option>
+                <option value="SK">Sikkim</option>
+                <option value="TN">Tamil Nadu</option>
+                <option value="TS">Telangana</option>
+                <option value="TR">Tripura</option>
+                <option value="UP">Uttar Pradesh</option>
+                <option value="UT">Uttarakhand</option>
+                <option value="WB">West Bengal</option>
+              </optgroup>
+              <optgroup label="Union Territories">
+                <option value="AN">Andaman &amp; Nicobar Islands</option>
+                <option value="CH">Chandigarh</option>
+                <option value="DNHDD">Dadra &amp; Nagar Haveli and Daman &amp; Diu</option>
+                <option value="DL">Delhi</option>
+                <option value="JK">Jammu &amp; Kashmir</option>
+                <option value="LA">Ladakh</option>
+                <option value="LD">Lakshadweep</option>
+                <option value="PY">Puducherry</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <div class="alert alert-blue" style="margin-top:1.25rem;">
+          <span class="alert-icon">&#8505;&#65039;</span>
+          <div>Results update instantly as you fill in your details. All calculations are based on <strong>GST 2.0 rules effective September 2025</strong>. Navigate the tabs above to view detailed analysis sections.</div>
+        </div>
+      </div>
+
+      <!-- QUICK SUMMARY -->
+      <div class="card" id="quickSummary" style="display:none;">
+        <div class="card-header">
+          <div class="card-icon icon-green">&#9889;</div>
+          <div>
+            <div class="card-title">Quick Compliance Snapshot</div>
+            <div class="card-subtitle">Instant results based on your business profile</div>
+          </div>
+        </div>
+        <div class="result-grid" id="quickResults"></div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: ELIGIBILITY RESULTS -->
+    <div class="section-panel" id="section-1">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-green">&#9989;</div>
+          <div>
+            <div class="card-title">GST Eligibility &amp; Compliance Status</div>
+            <div class="card-subtitle">Auto-calculated from your business profile — GST 2.0 rules 2026</div>
+          </div>
+        </div>
+        <div id="eligibilityContent">
+          <div class="alert alert-blue">
+            <span class="alert-icon">&#8505;&#65039;</span>
+            <div>Please complete your Business Profile (Section 1) to see eligibility results.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: DEADLINE DASHBOARD -->
+    <div class="section-panel" id="section-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-yellow">&#128197;</div>
+          <div>
+            <div class="card-title">Filing Deadline Dashboard &#8212; 2026</div>
+            <div class="card-subtitle">All upcoming GST deadlines with live countdown timers</div>
+          </div>
+        </div>
+        <div id="deadlineContent"></div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: PENALTY CALCULATOR -->
+    <div class="section-panel" id="section-3">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-red">&#9878;&#65039;</div>
+          <div>
+            <div class="card-title">Penalty &amp; Interest Calculator</div>
+            <div class="card-subtitle">Calculate exact late fees and interest for missed GST filing deadlines</div>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Return Type</label>
+            <select id="penReturnType" onchange="calcPenalty()">
+              <option value="">&#8212; Select return &#8212;</option>
+              <option value="GSTR-1">GSTR-1</option>
+              <option value="GSTR-3B">GSTR-3B</option>
+              <option value="GSTR-9">GSTR-9 (Annual)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tax Liability Amount (&#8377;)</label>
+            <input type="number" id="penTaxAmt" placeholder="e.g. 50000" min="0" oninput="calcPenalty()">
+          </div>
+          <div class="form-group">
+            <label>Due Date</label>
+            <input type="date" id="penDueDate" oninput="calcPenalty()">
+          </div>
+          <div class="form-group">
+            <label>Actual / Intended Filing Date</label>
+            <input type="date" id="penFilingDate" oninput="calcPenalty()">
+          </div>
+        </div>
+        <div id="penaltyResult"></div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: ITC RISK CHECKER -->
+    <div class="section-panel" id="section-4">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-yellow">&#128269;</div>
+          <div>
+            <div class="card-title">Input Tax Credit (ITC) Risk Checker</div>
+            <div class="card-subtitle">Flag risky ITC claims before filing &#8212; based on GSTR-2B compliance rules 2026</div>
+          </div>
+        </div>
+        <div class="alert alert-yellow" style="margin-bottom:1.25rem;">
+          <span class="alert-icon">&#9888;&#65039;</span>
+          <div><strong>2026 ITC Rule:</strong> You can only claim ITC that appears in your GSTR-2B. Excess or unmatched claims attract 18&#8211;24% interest plus reversal of the principal ITC amount under Rule 37A.</div>
+        </div>
+        <div class="itc-table-wrap">
+          <table class="itc-table">
+            <thead>
+              <tr>
+                <th>Vendor Name</th>
+                <th>Vendor GSTIN</th>
+                <th>Invoice No.</th>
+                <th>Invoice Date</th>
+                <th>Invoice Amt (&#8377;)</th>
+                <th>GST Paid (&#8377;)</th>
+                <th>Risk Level</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="itcTableBody"></tbody>
+          </table>
+        </div>
+        <button class="add-row-btn" onclick="addITCRow()">+ Add Invoice Row</button>
+        <div id="itcSummary"></div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: COMPLIANCE SCORECARD -->
+    <div class="section-panel" id="section-5">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-purple">&#128202;</div>
+          <div>
+            <div class="card-title">Compliance Scorecard</div>
+            <div class="card-subtitle">Comprehensive GST health score from 0 to 100 &#8212; 5 key dimensions</div>
+          </div>
+        </div>
+        <div class="score-layout">
+          <div class="score-chart-wrap">
+            <canvas id="scoreChart" width="260" height="260"></canvas>
+            <div class="score-center" id="scoreCenter">
+              <div class="score-number" id="scoreNum" style="color:var(--blue)">&#8212;</div>
+              <div class="score-label">Health Score</div>
+            </div>
+          </div>
+          <div>
+            <div id="scoreBadge" style="margin-bottom:1rem;"></div>
+            <div class="score-items" id="scoreItems"></div>
+          </div>
+        </div>
+        <div class="section-divider" style="margin:1.25rem 0;">Priority Action Items</div>
+        <div class="actions-list" id="actionsList"></div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <div class="sidebar-title">&#128203; Quick Reference 2026</div>
+      <div class="ref-item">
+        <span class="ref-key">Registration (Services)</span>
+        <span class="ref-val green">Above &#8377;20L</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-key">Registration (Goods)</span>
+        <span class="ref-val green">Above &#8377;40L</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-key">E-Invoice Threshold</span>
+        <span class="ref-val yellow">&#8377;5 Crore+</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-key">Composition (Goods)</span>
+        <span class="ref-val blue">Below &#8377;1.5Cr</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-key">Composition (Services)</span>
+        <span class="ref-val blue">Below &#8377;75L</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-key">Late Interest Rate</span>
+        <span class="ref-val red">18% p.a.</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-key">3-Year Hard Stop</span>
+        <span class="ref-val red">From Jan 2026</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-key">ITC Claim Rule</span>
+        <span class="ref-val yellow">GSTR-2B only</span>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-title">&#128176; GST Rate Slabs 2026</div>
+      <div class="ref-item">
+        <span class="ref-key">Essential Goods</span>
+        <span class="ref-val green">5%</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-key">Standard Rate</span>
+        <span class="ref-val blue">18%</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-key">Luxury / Sin Goods</span>
+        <span class="ref-val red">40%</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-key">Composition &#8211; Goods</span>
+        <span class="ref-val blue">1% of turnover</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-key">Composition &#8211; Services</span>
+        <span class="ref-val blue">6% of turnover</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-key">Restaurants (non-AC)</span>
+        <span class="ref-val blue">5%</span>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-title">&#9200; Next Deadlines</div>
+      <div id="sidebarDeadlines">
+        <p style="color:var(--muted);font-size:0.75rem;">Loading deadlines...</p>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <button class="export-btn" onclick="exportReport()">
+        &#8595; Download PDF Report
+      </button>
+    </div>
+  </aside>
+</div><!-- /app-layout -->
+
+<!-- FOOTER -->
+<footer>
+  <strong>GST Health Checker 2026</strong> &#8212; <span>Built for Indian MSMEs</span><br>
+  Based on GST 2.0 Rules effective September 2025 &middot; All calculations are indicative. Consult a Chartered Accountant for professional compliance advice.
+</footer>
+
+<script>
+// =============================================
+// CONFIG
+// =============================================
+const TODAY = new Date('2026-03-27');
+const CURRENT_YEAR = 2026;
+
+const CAT2_STATES = ['AR','MN','ML','MZ','NL','TR','SK','HP','UT','GA','AN','CH','DL','JK','LA','LD','PY','DNHDD'];
+
+const GSTIN_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
+
+let scoreChartInstance = null;
+let itcRowCount = 0;
+
+// =============================================
+// FORMATTERS
+// =============================================
+function formatIndian(num) {
+  if (isNaN(num) || num === null) return '0';
+  num = parseFloat(num);
+  if (num >= 10000000) return (num / 10000000).toFixed(2) + ' Cr';
+  if (num >= 100000) return (num / 100000).toFixed(2) + ' L';
+  if (num >= 1000) return (num / 1000).toFixed(2) + ' K';
+  return num.toFixed(0);
+}
+
+function formatCurrency(num) {
+  if (isNaN(num)) return '\u20B90';
+  return '\u20B9' + parseFloat(num).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+}
+
+function numberToWords(num) {
+  if (!num || num === 0) return 'Zero';
+  num = Math.round(Math.abs(num));
+
+  const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
+    'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+  const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+  function twoD(n) {
+    if (n < 20) return ones[n];
+    return tens[Math.floor(n / 10)] + (n % 10 ? ' ' + ones[n % 10] : '');
+  }
+  function threeD(n) {
+    if (n < 100) return twoD(n);
+    return ones[Math.floor(n / 100)] + ' Hundred' + (n % 100 ? ' ' + twoD(n % 100) : '');
+  }
+
+  let result = '';
+  if (num >= 10000000) {
+    result += twoD(Math.floor(num / 10000000)) + ' Crore ';
+    num %= 10000000;
+  }
+  if (num >= 100000) {
+    result += twoD(Math.floor(num / 100000)) + ' Lakh ';
+    num %= 100000;
+  }
+  if (num >= 1000) {
+    result += twoD(Math.floor(num / 1000)) + ' Thousand ';
+    num %= 1000;
+  }
+  if (num > 0) result += threeD(num);
+  return result.trim();
+}
+
+function daysBetween(d1, d2) {
+  return Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24));
+}
+
+function fmtDate(d) {
+  return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+// =============================================
+// GSTIN VALIDATION
+// =============================================
+function validateGSTIN(input) {
+  const val = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  input.value = val;
+  const msg = document.getElementById('gstin-msg');
+  if (!val) {
+    input.className = '';
+    msg.className = 'input-hint';
+    msg.textContent = '15-character GST Identification Number';
+    updateAll();
+    return;
+  }
+  if (val.length < 15) {
+    input.className = 'invalid';
+    msg.className = 'input-error';
+    msg.textContent = val.length + '/15 characters — keep typing';
+    updateAll();
+    return;
+  }
+  if (GSTIN_REGEX.test(val)) {
+    input.className = 'valid';
+    msg.className = 'input-success';
+    const stateCode = val.substring(0, 2);
+    const pan = val.substring(2, 12);
+    msg.textContent = '\u2713 Valid GSTIN \u00B7 State Code: ' + stateCode + ' \u00B7 PAN: ' + pan;
+  } else {
+    input.className = 'invalid';
+    msg.className = 'input-error';
+    msg.textContent = '\u2717 Invalid GSTIN format \u2014 check digit/letter pattern';
+  }
+  updateAll();
+}
+
+// =============================================
+// PROFILE GETTER
+// =============================================
+function getProfile() {
+  const gstin = document.getElementById('gstin').value.toUpperCase();
+  return {
+    gstin,
+    bizName: document.getElementById('bizName').value,
+    turnover: document.getElementById('turnover').value,
+    bizType: document.getElementById('bizType').value,
+    filingFreq: document.getElementById('filingFreq').value,
+    state: document.getElementById('state').value,
+    gstinValid: GSTIN_REGEX.test(gstin)
+  };
+}
+
+// =============================================
+// MASTER UPDATE
+// =============================================
+function updateAll() {
+  const p = getProfile();
+  updateQuickSummary(p);
+  updateEligibility(p);
+  updateDeadlines(p);
+  updateSidebarDeadlines(p);
+  updateScorecard(p);
+}
+
+// =============================================
+// QUICK SUMMARY (Section 1)
+// =============================================
+function updateQuickSummary(p) {
+  if (!p.turnover && !p.bizType) {
+    document.getElementById('quickSummary').style.display = 'none';
+    return;
+  }
+  document.getElementById('quickSummary').style.display = 'block';
+
+  const items = [];
+
+  // Registration
+  let regVal, regCls;
+  if (p.turnover === 'below20L' && p.bizType !== 'goods') {
+    regVal = '\u2713 Not Required'; regCls = 'highlight-green';
+  } else if (['below20L','20L-40L'].includes(p.turnover) && p.bizType === 'goods') {
+    regVal = '\u2713 Not Required (Goods)'; regCls = 'highlight-green';
+  } else if (!p.turnover) {
+    regVal = 'Select turnover'; regCls = 'highlight-blue';
+  } else {
+    regVal = '\u26A0 MANDATORY'; regCls = 'highlight-red';
+  }
+  items.push({ label: 'Registration Status', value: regVal, desc: 'Based on turnover + business type', cls: regCls });
+
+  // E-Invoice
+  const eInv = ['5Cr-10Cr','above10Cr'].includes(p.turnover);
+  items.push({ label: 'E-Invoice', value: eInv ? '\u{1F534} MANDATORY' : '\u2713 Not Required', desc: eInv ? 'Turnover above \u20B95 Crore' : 'Below \u20B95 Crore threshold', cls: eInv ? 'highlight-red' : 'highlight-green' });
+
+  // Composition
+  const compOk = ['below20L','20L-40L','40L-1.5Cr'].includes(p.turnover);
+  items.push({ label: 'Composition Scheme', value: compOk ? '\u2713 Eligible' : '\u2717 Not Eligible', desc: compOk ? 'Simplified 1%/6% tax, quarterly filing' : 'Turnover exceeds composition limit', cls: compOk ? 'highlight-green' : 'highlight-blue' });
+
+  // QRMP
+  const qrmpOk = ['below20L','20L-40L','40L-1.5Cr','1.5Cr-5Cr'].includes(p.turnover);
+  items.push({ label: 'QRMP Eligible', value: qrmpOk ? '\u2713 Yes \u2014 Quarterly OK' : '\u2717 Monthly Only', desc: qrmpOk ? 'Can file GSTR-1/3B quarterly' : 'Above \u20B95 Cr \u2014 must file monthly', cls: qrmpOk ? 'highlight-green' : 'highlight-yellow' });
+
+  document.getElementById('quickResults').innerHTML = items.map(r =>
+    '<div class="result-card ' + r.cls + '"><div class="result-label">' + r.label + '</div><div class="result-value">' + r.value + '</div><div class="result-desc">' + r.desc + '</div></div>'
+  ).join('');
+}
+
+// =============================================
+// ELIGIBILITY (Section 2)
+// =============================================
+function updateEligibility(p) {
+  const el = document.getElementById('eligibilityContent');
+  if (!p.turnover || !p.bizType) {
+    el.innerHTML = '<div class="alert alert-blue"><span class="alert-icon">&#8505;&#65039;</span><div>Please complete your Business Profile (Section 1) to see eligibility results.</div></div>';
+    return;
+  }
+
+  const turnoverNum = { 'below20L':1500000,'20L-40L':3000000,'40L-1.5Cr':10000000,'1.5Cr-5Cr':35000000,'5Cr-10Cr':75000000,'above10Cr':150000000 };
+  const tVal = turnoverNum[p.turnover] || 0;
+
+  // 1. Registration
+  const needsReg = (p.bizType === 'services' && tVal > 2000000) || (p.bizType === 'goods' && tVal > 4000000) || (p.bizType === 'both' && tVal > 2000000);
+  const thresh = p.bizType === 'goods' ? '\u20B940 Lakhs' : '\u20B920 Lakhs';
+  let regHTML;
+  if (!needsReg) {
+    regHTML = '<div class="result-card highlight-green"><div class="result-label">GST Registration Status</div><div class="result-value" style="color:var(--green)">\u2713 Not Mandatory</div><div class="result-desc">Turnover below ' + thresh + ' threshold for ' + p.bizType + '. Voluntary registration is allowed and sometimes beneficial for ITC.</div></div>';
+  } else {
+    regHTML = '<div class="result-card highlight-red"><div class="result-label">GST Registration Status</div><div class="result-value" style="color:var(--red)">\u26A0 MANDATORY</div><div class="result-desc">Turnover exceeds ' + thresh + ' threshold. Non-registration penalty: 10% of tax due (min \u20B910,000). Immediate action required.</div></div>';
+  }
+
+  // 2. GST Slab
+  const slabMap = { services: '18% Standard', goods: '5% / 18% / 40%', both: 'Mixed Rates Apply' };
+  const slabDesc = {
+    services: 'Most services attract 18% GST. Exempt: healthcare, education. Essential services: 5%.',
+    goods: 'Essentials: 5% \u2022 Standard goods: 18% \u2022 Luxury/sin goods: 40%. Verify product HSN code for exact rate.',
+    both: 'Mixed slab regime. Services generally 18%, goods vary 5\u201340%. Maintain separate accounts for accurate ITC matching.'
+  };
+  let slabHTML = '<div class="result-card highlight-blue"><div class="result-label">Applicable GST Slab (2026 Two-Slab System)</div><div class="result-value" style="color:var(--blue)">' + (slabMap[p.bizType] || 'Select Business Type') + '</div><div class="result-desc">' + (slabDesc[p.bizType] || '') + '</div></div>';
+
+  // 3. E-Invoice
+  const eInvMand = ['5Cr-10Cr','above10Cr'].includes(p.turnover);
+  const eInvAppr = p.turnover === '1.5Cr-5Cr';
+  let eHTML;
+  if (eInvMand) {
+    eHTML = '<div class="result-card highlight-red"><div class="result-label">E-Invoice Mandate</div><div class="result-value" style="color:var(--red)">\u{1F534} MANDATORY \u2014 Immediate Action</div><div class="result-desc">Turnover above \u20B95 Crore. Every B2B invoice must have IRN from IRP portal.</div></div>' +
+      '<div class="alert alert-red" style="grid-column:1/-1"><span class="alert-icon">\u{1F6A8}</span><div><strong>Steps to Comply with E-Invoice:</strong><ol class="steps"><li>Register on Invoice Registration Portal (IRP) at einvoice1.gst.gov.in</li><li>Configure your billing/ERP software with IRP API credentials (NIC, Cleartax, Tally etc.)</li><li>Generate IRN (Invoice Reference Number) for every B2B/export invoice before dispatch</li><li>Print QR code on every invoice \u2014 mandatory from day one</li><li>Penalty for non-compliance: \u20B910,000 per invoice or 100% of tax due (whichever is higher)</li></ol></div></div>';
+  } else if (eInvAppr) {
+    eHTML = '<div class="result-card highlight-yellow"><div class="result-label">E-Invoice Mandate</div><div class="result-value" style="color:var(--yellow)">\u26A0 Approaching Threshold</div><div class="result-desc">If cumulative turnover crosses \u20B95 Crore in any FY, e-invoice becomes mandatory immediately. Prepare your systems now.</div></div>';
+  } else {
+    eHTML = '<div class="result-card highlight-green"><div class="result-label">E-Invoice Mandate</div><div class="result-value" style="color:var(--green)">\u2713 Not Required</div><div class="result-desc">Turnover below \u20B95 Crore threshold. E-invoicing is optional but recommended for better ITC matching.</div></div>';
+  }
+
+  // 4. Composition
+  const compOk = ['below20L','20L-40L','40L-1.5Cr'].includes(p.turnover);
+  const compLimit = p.bizType === 'services' ? '\u20B975 Lakhs' : '\u20B91.5 Crore';
+  let compHTML;
+  if (compOk) {
+    compHTML = '<div class="result-card highlight-green"><div class="result-label">Composition Scheme Eligibility</div><div class="result-value" style="color:var(--green)">\u2713 Eligible for Composition</div><div class="result-desc">Benefits: Pay 1% (goods) or 6% (services) on turnover. Quarterly filing only. No ITC allowed. Threshold: ' + compLimit + '.</div></div>';
+  } else {
+    compHTML = '<div class="result-card"><div class="result-label">Composition Scheme Eligibility</div><div class="result-value" style="color:var(--muted)">\u2717 Not Eligible</div><div class="result-desc">Turnover exceeds composition limit of ' + compLimit + '. Regular GST regime (with full ITC) applies.</div></div>';
+  }
+
+  // 5. QRMP
+  const qrmpOk = ['below20L','20L-40L','40L-1.5Cr','1.5Cr-5Cr'].includes(p.turnover);
+  let qrmpHTML = '<div class="result-card ' + (qrmpOk ? 'highlight-green' : 'highlight-yellow') + '"><div class="result-label">QRMP Scheme Eligibility</div><div class="result-value" style="color:' + (qrmpOk ? 'var(--green)' : 'var(--yellow)') + '">' + (qrmpOk ? '\u2713 Eligible \u2014 Quarterly Filing Allowed' : '\u26A0 Not Eligible \u2014 Monthly Only') + '</div><div class="result-desc">' + (qrmpOk ? 'File GSTR-1 and GSTR-3B quarterly. Pay tax monthly via PMT-06 challan. Reduces compliance burden.' : 'Turnover above \u20B95 Crore mandates monthly GSTR-1 and GSTR-3B filing.') + '</div></div>';
+
+  el.innerHTML = '<div class="result-grid" style="grid-template-columns:1fr 1fr;">' + regHTML + slabHTML + eHTML + compHTML + qrmpHTML + '</div>';
+}
+
+// =============================================
+// DEADLINES (Section 3)
+// =============================================
+function buildDeadlines(freq, stateCode) {
+  const isQRMP = freq === 'quarterly';
+  const isCat2 = CAT2_STATES.includes(stateCode);
+  const qDay = isCat2 ? 24 : 22;
+  const list = [];
+
+  if (!isQRMP) {
+    // Monthly: GSTR-1 on 11th, GSTR-3B on 20th of next month
+    const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    for (let m = 0; m < 12; m++) {
+      const nm = m + 1 > 11 ? 0 : m + 1;
+      const ny = m + 1 > 11 ? CURRENT_YEAR + 1 : CURRENT_YEAR;
+      list.push({ type:'GSTR-1', period: monthNames[m] + ' ' + CURRENT_YEAR, date: new Date(ny, nm, 11), desc:'Outward supplies summary' });
+      list.push({ type:'GSTR-3B', period: monthNames[m] + ' ' + CURRENT_YEAR, date: new Date(ny, nm, 20), desc:'Tax payment + summary return' });
+    }
+  } else {
+    // QRMP quarters
+    const quarters = [
+      { label:'Q4 FY25-26 (Jan\u2013Mar)', g1: new Date(2026,3,13), g3b: new Date(2026,3,qDay) },
+      { label:'Q1 FY26-27 (Apr\u2013Jun)', g1: new Date(2026,6,13), g3b: new Date(2026,6,qDay) },
+      { label:'Q2 FY26-27 (Jul\u2013Sep)', g1: new Date(2026,9,13), g3b: new Date(2026,9,qDay) },
+      { label:'Q3 FY26-27 (Oct\u2013Dec)', g1: new Date(2027,0,13), g3b: new Date(2027,0,qDay) }
+    ];
+    quarters.forEach(function(q) {
+      list.push({ type:'GSTR-1 (Quarterly)', period: q.label, date: q.g1, desc:'Quarterly outward supplies' });
+      list.push({ type:'GSTR-3B (Quarterly)', period: q.label, date: q.g3b, desc:'Tax payment \u00B7 Cat ' + (isCat2?'2':'1') + ' state \u2014 ' + (isCat2?'24th':'22nd') });
+    });
+  }
+
+  // Annual
+  list.push({ type:'GSTR-9', period:'FY 2025\u201326', date: new Date(2026,11,31), desc:'Annual return \u2014 all registered businesses' });
+  list.push({ type:'GSTR-9C', period:'FY 2025\u201326', date: new Date(2026,11,31), desc:'Reconciliation statement (turnover above \u20B95 Crore)' });
+
+  return list;
+}
+
+const penaltyMap = {
+  'GSTR-1': 'Late fee: \u20B950/day (max \u20B910,000). Blocks GSTR-3B submission.',
+  'GSTR-1 (Quarterly)': 'Late fee: \u20B950/day (max \u20B910,000). Blocks quarterly GSTR-3B.',
+  'GSTR-3B': 'Late fee: \u20B950/day (max \u20B910,000) + 18% p.a. interest on unpaid tax liability.',
+  'GSTR-3B (Quarterly)': 'Late fee: \u20B950/day (max \u20B910,000) + 18% p.a. interest on unpaid tax.',
+  'GSTR-9': 'Late fee: \u20B9200/day (\u20B9100 CGST + \u20B9100 SGST). Capped at 0.25% of state turnover.',
+  'GSTR-9C': 'Same penalty as GSTR-9. Must be filed simultaneously with GSTR-9.'
+};
+
+function updateDeadlines(p) {
+  const el = document.getElementById('deadlineContent');
+  const freq = p.filingFreq || 'monthly';
+  const deadlines = buildDeadlines(freq, p.state);
+  const relevant = deadlines.filter(function(d) {
+    const days = daysBetween(TODAY, d.date);
+    return days > -30 && days < 400;
+  }).slice(0, 24);
+
+  let html = '<div style="margin-bottom:0.85rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;font-size:0.78rem;color:var(--muted);">';
+  html += '<span>Filing mode: <strong style="color:var(--text)">' + (freq === 'quarterly' ? 'Quarterly (QRMP)' : 'Monthly') + '</strong></span>';
+  if (p.state) html += '<span>State: <strong style="color:var(--text)">Category ' + (CAT2_STATES.includes(p.state) ? '2 (24th)' : '1 (22nd)') + '</strong></span>';
+  html += '<div style="display:flex;gap:0.75rem;margin-left:auto;">';
+  html += '<span style="display:flex;align-items:center;gap:0.3rem;"><span style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;"></span>&gt;7 days</span>';
+  html += '<span style="display:flex;align-items:center;gap:0.3rem;"><span style="width:8px;height:8px;border-radius:50%;background:var(--yellow);display:inline-block;"></span>3\u20137 days</span>';
+  html += '<span style="display:flex;align-items:center;gap:0.3rem;"><span style="width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block;"></span>&lt;3 days / overdue</span>';
+  html += '</div></div><div class="deadline-grid">';
+
+  relevant.forEach(function(d) {
+    const days = daysBetween(TODAY, d.date);
+    const cls = days < 0 || days <= 3 ? 'deadline-red' : days <= 7 ? 'deadline-yellow' : 'deadline-green';
+    const color = days < 0 || days <= 3 ? 'var(--red)' : days <= 7 ? 'var(--yellow)' : 'var(--green)';
+    const dayText = days < 0 ? Math.abs(days) + ' days overdue' : days === 0 ? 'DUE TODAY!' : days + ' days left';
+    html += '<div class="deadline-card ' + cls + '">';
+    html += '<div class="deadline-type">' + d.type + '</div>';
+    html += '<div class="deadline-name">' + d.period + '</div>';
+    html += '<div class="deadline-date">Due: ' + fmtDate(d.date) + '</div>';
+    html += '<div class="deadline-countdown" style="color:' + color + '">' + dayText + '</div>';
+    html += '<div class="deadline-label">' + d.desc + '</div>';
+    html += '<div class="deadline-penalty">' + (penaltyMap[d.type] || '') + '</div>';
+    html += '</div>';
+  });
+
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+function updateSidebarDeadlines(p) {
+  const el = document.getElementById('sidebarDeadlines');
+  const freq = p ? p.filingFreq || 'monthly' : 'monthly';
+  const state = p ? p.state : '';
+  const deadlines = buildDeadlines(freq, state);
+  const upcoming = deadlines.filter(function(d) { return daysBetween(TODAY, d.date) >= 0; }).slice(0, 6);
+  if (!upcoming.length) { el.innerHTML = '<p style="color:var(--muted);font-size:0.75rem;">No upcoming deadlines.</p>'; return; }
+  el.innerHTML = upcoming.map(function(d) {
+    const days = daysBetween(TODAY, d.date);
+    const color = days <= 3 ? 'var(--red)' : days <= 7 ? 'var(--yellow)' : 'var(--green)';
+    return '<div class="ref-item"><span class="ref-key" style="font-size:0.72rem;">' + d.type + '<br><span style="font-size:0.68rem;opacity:0.7">' + fmtDate(d.date) + '</span></span><span class="ref-val" style="color:' + color + ';font-size:0.78rem;">' + days + 'd</span></div>';
+  }).join('');
+}
+
+// =============================================
+// PENALTY CALCULATOR (Section 4)
+// =============================================
+function calcPenalty() {
+  const retType = document.getElementById('penReturnType').value;
+  const taxAmt = parseFloat(document.getElementById('penTaxAmt').value) || 0;
+  const dueDateStr = document.getElementById('penDueDate').value;
+  const filingDateStr = document.getElementById('penFilingDate').value;
+  const el = document.getElementById('penaltyResult');
+
+  if (!retType || !dueDateStr || !filingDateStr) { el.innerHTML = ''; return; }
+
+  const dueDate = new Date(dueDateStr);
+  const filingDate = new Date(filingDateStr);
+  const lateDays = daysBetween(dueDate, filingDate);
+
+  if (lateDays <= 0) {
+    el.innerHTML = '<div class="alert alert-green" style="margin-top:1rem;"><span class="alert-icon">\u2705</span><div><strong>No Penalty!</strong> Filing is on time or before due date. No late fee or interest applicable. Great compliance!</div></div>';
+    return;
+  }
+
+  // 3-year hard stop (Jan 2026 rule)
+  if (dueDate < new Date('2023-01-01')) {
+    el.innerHTML = '<div class="alert alert-red" style="margin-top:1rem;"><span class="alert-icon">\u{1F6AB}</span><div><strong>PERMANENTLY BLOCKED</u></strong> \u2014 This return cannot be filed as per January 2026 GST rules. Returns older than 3 years are permanently blocked from the portal. Options: (1) Section 119(2)(b) appeal to CBIC (2) Consult a CA for available amnesty provisions.</div></div>';
+    return;
+  }
+
+  // Late fee
+  let lateFee;
+  if (retType === 'GSTR-9') {
+    lateFee = Math.min(lateDays * 200, 25000); // ₹200/day, approximate cap
+  } else {
+    lateFee = Math.min(lateDays * 50, 10000); // ₹50/day, max ₹10,000
+  }
+
+  // Interest (GSTR-3B only)
+  let interest = 0;
+  if (retType === 'GSTR-3B' && taxAmt > 0) {
+    interest = taxAmt * 0.18 * (lateDays / 365);
+  }
+
+  const total = lateFee + interest;
+  const ratePerDay = retType === 'GSTR-9' ? '\u20B9200' : '\u20B950';
+  const maxNote = retType === 'GSTR-9' ? 'approx. cap' : 'max \u20B910,000';
+
+  let html = '<div class="penalty-result">';
+  html += '<div class="penalty-total-label">Total Financial Liability</div>';
+  html += '<div class="penalty-total">' + formatCurrency(total) + '</div>';
+  html += '<div class="penalty-words">' + numberToWords(Math.round(total)) + ' Rupees Only</div>';
+  html += '<div class="penalty-breakdown">';
+  html += '<div class="penalty-item"><div class="penalty-item-label">Late Fee</div><div class="penalty-item-value" style="color:var(--yellow)">' + formatCurrency(lateFee) + '</div><div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;">' + lateDays + ' days \xD7 ' + ratePerDay + '/day (' + maxNote + ')</div></div>';
+  html += '<div class="penalty-item"><div class="penalty-item-label">Interest (18% p.a.)</div><div class="penalty-item-value" style="color:var(--red)">' + formatCurrency(interest) + '</div><div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;">' + (retType === 'GSTR-3B' && taxAmt > 0 ? formatCurrency(taxAmt) + ' \xD7 18% \xD7 ' + lateDays + '/365' : 'Applicable on GSTR-3B only') + '</div></div>';
+  html += '<div class="penalty-item"><div class="penalty-item-label">Late Days</div><div class="penalty-item-value">' + lateDays + ' days</div><div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;">From ' + fmtDate(dueDate) + '</div></div>';
+  html += '<div class="penalty-item"><div class="penalty-item-label">Tax Liability</div><div class="penalty-item-value">' + formatCurrency(taxAmt) + '</div><div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;">' + (taxAmt > 0 ? numberToWords(Math.round(taxAmt)) + ' only' : 'Enter amount above') + '</div></div>';
+  html += '</div></div>';
+
+  if (lateDays > 90) {
+    html += '<div class="alert alert-yellow" style="margin-top:0.75rem;"><span class="alert-icon">\u26A0\uFE0F</span><div>Filing is <strong>' + lateDays + ' days late</strong>. Late fees are capped at ' + (retType === 'GSTR-9' ? '0.25% of turnover' : '\u20B910,000') + ' but interest accrues continuously. Consider applying for available CBIC amnesty schemes if notified.</div></div>';
+  }
+
+  el.innerHTML = html;
+}
+
+// =============================================
+// ITC RISK CHECKER (Section 5)
+// =============================================
+function addITCRow() {
+  const rowId = ++itcRowCount;
+  const tbody = document.getElementById('itcTableBody');
+  const tr = document.createElement('tr');
+  tr.id = 'itc-row-' + rowId;
+  tr.innerHTML =
+    '<td><input type="text" placeholder="Vendor Name" oninput="assessITCRisk(' + rowId + ')" style="min-width:110px;"></td>' +
+    '<td><input type="text" maxlength="15" placeholder="27AAAAA0000A1Z5" oninput="this.value=this.value.toUpperCase();assessITCRisk(' + rowId + ')" style="font-family:monospace;font-size:0.78rem;min-width:155px;letter-spacing:0.05em;"></td>' +
+    '<td><input type="text" placeholder="INV-001" oninput="assessITCRisk(' + rowId + ')" style="min-width:80px;"></td>' +
+    '<td><input type="date" oninput="assessITCRisk(' + rowId + ')"></td>' +
+    '<td><input type="number" placeholder="100000" min="0" oninput="assessITCRisk(' + rowId + ')" style="min-width:90px;"></td>' +
+    '<td><input type="number" placeholder="18000" min="0" oninput="assessITCRisk(' + rowId + ')" style="min-width:80px;"></td>' +
+    '<td id="risk-' + rowId + '"><span class="badge badge-blue">\u2014 Pending</span></td>' +
+    '<td><button onclick="removeITCRow(' + rowId + ')" style="background:rgba(239,68,68,0.15);border:none;color:var(--red);cursor:pointer;border-radius:4px;padding:0.3rem 0.5rem;font-size:0.75rem;">\u2715</button></td>';
+  tbody.appendChild(tr);
+  updateITCSummary();
+}
+
+function removeITCRow(id) {
+  const row = document.getElementById('itc-row-' + id);
+  if (row) row.remove();
+  updateITCSummary();
+}
+
+function assessITCRisk(rowId) {
+  const row = document.getElementById('itc-row-' + rowId);
+  if (!row) return;
+  const inputs = row.querySelectorAll('input');
+  const vendorGSTIN = inputs[1].value.toUpperCase();
+  const invDate = inputs[3].value;
+  const invAmt = parseFloat(inputs[4].value) || 0;
+  const gstPaid = parseFloat(inputs[5].value) || 0;
+  const riskEl = document.getElementById('risk-' + rowId);
+
+  if (!vendorGSTIN && !invAmt && !invDate) { riskEl.innerHTML = '<span class="badge badge-blue">\u2014 Pending</span>'; updateITCSummary(); return; }
+
+  const flags = [];
+  let riskScore = 0;
+
+  // Flag 1: Invalid GSTIN format
+  if (vendorGSTIN && vendorGSTIN.length > 0) {
+    if (!GSTIN_REGEX.test(vendorGSTIN)) {
+      flags.push('Invalid GSTIN format \u2014 verify with vendor');
+      riskScore += 40;
+    }
+  }
+
+  // Flag 2: GST rate check
+  if (invAmt > 0 && gstPaid > 0) {
+    const rate = (gstPaid / invAmt) * 100;
+    if (rate > 45) { flags.push('GST rate ' + rate.toFixed(1) + '% exceeds max slab \u2014 verify'); riskScore += 35; }
+    else if (rate < 1 && gstPaid > 500) { flags.push('GST rate suspiciously low (' + rate.toFixed(2) + '%) \u2014 check'); riskScore += 20; }
+  }
+
+  // Flag 3: Invoice age
+  if (invDate) {
+    const invD = new Date(invDate);
+    const ageDays = daysBetween(invD, TODAY);
+    if (ageDays < 0) { flags.push('Future invoice date \u2014 invalid'); riskScore += 50; }
+    else if (ageDays > 365) { flags.push('Invoice ' + Math.round(ageDays/30) + ' months old \u2014 may not appear in GSTR-2B'); riskScore += 35; }
+    else if (ageDays > 180) { flags.push('Invoice 6+ months old \u2014 verify in GSTR-2B'); riskScore += 15; }
+  }
+
+  // Flag 4: High ITC vs turnover
+  const p = getProfile();
+  const turnoverProxy = { 'below20L':2000000,'20L-40L':4000000,'40L-1.5Cr':15000000,'1.5Cr-5Cr':50000000 };
+  const maxT = turnoverProxy[p.turnover] || Infinity;
+  if (gstPaid > maxT * 0.15) { flags.push('ITC claim unusually high relative to declared turnover'); riskScore += 20; }
+
+  let level, cls;
+  if (riskScore === 0) { level = 'LOW \u2713'; cls = 'badge-green'; }
+  else if (riskScore < 40) { level = 'MEDIUM \u26A0'; cls = 'badge-yellow'; }
+  else { level = 'HIGH \u{1F6A8}'; cls = 'badge-red'; }
+
+  let html = '<span class="badge ' + cls + '">' + level + '</span>';
+  if (flags.length > 0) {
+    const fc = riskScore >= 40 ? 'var(--red)' : 'var(--yellow)';
+    html += '<div style="font-size:0.65rem;color:' + fc + ';margin-top:0.2rem;line-height:1.4;">' + flags.map(function(f) { return '\u2022 ' + f; }).join('<br>') + '</div>';
+  }
+  riskEl.innerHTML = html;
+  updateITCSummary();
+}
+
+function updateITCSummary() {
+  const el = document.getElementById('itcSummary');
+  const rows = document.querySelectorAll('#itcTableBody tr');
+  if (!rows.length) { el.innerHTML = ''; return; }
+
+  let totalGST = 0, high = 0, med = 0, low = 0;
+  rows.forEach(function(row) {
+    const gstInput = row.querySelectorAll('input')[5];
+    totalGST += parseFloat(gstInput ? gstInput.value : 0) || 0;
+    const badge = row.querySelector('.badge');
+    if (badge && badge.classList.contains('badge-red')) high++;
+    else if (badge && badge.classList.contains('badge-yellow')) med++;
+    else if (badge && badge.classList.contains('badge-green')) low++;
+  });
+
+  const interestRisk = totalGST * (high / Math.max(rows.length, 1)) * 0.20;
+
+  let html = '<div style="margin-top:1.25rem;"><div class="section-divider">ITC Portfolio Risk Summary</div><div class="result-grid" style="margin-top:0.75rem;">';
+  html += '<div class="result-card"><div class="result-label">Total ITC Being Claimed</div><div class="result-value" style="color:var(--blue)">' + formatCurrency(totalGST) + '</div><div class="result-desc">' + (totalGST > 0 ? numberToWords(Math.round(totalGST)) + ' only' : 'Enter invoice amounts') + '</div></div>';
+  html += '<div class="result-card ' + (high > 0 ? 'highlight-red' : 'highlight-green') + '"><div class="result-label">Risk Distribution</div><div class="result-value">' + high + 'H / ' + med + 'M / ' + low + 'L</div><div class="result-desc">High / Medium / Low risk invoices out of ' + rows.length + ' total</div></div>';
+  html += '<div class="result-card ' + (interestRisk > 0 ? 'highlight-yellow' : 'highlight-green') + '"><div class="result-label">Estimated Interest at Risk (20%)</div><div class="result-value" style="color:' + (interestRisk > 0 ? 'var(--yellow)' : 'var(--green)') + '">' + formatCurrency(interestRisk) + '</div><div class="result-desc">If high-risk ITC is disallowed and reversed</div></div>';
+  html += '<div class="result-card"><div class="result-label">Compliance Action</div><div class="result-value" style="font-size:0.88rem;">' + (high === 0 && med === 0 ? 'All Clear \u2713' : high + ' invoice(s) need review') + '</div><div class="result-desc">Cross-check all entries against GSTR-2B</div></div>';
+  html += '</div>';
+  html += '<div class="alert alert-yellow" style="margin-top:0.75rem;"><span class="alert-icon">\u{1F4CB}</span><div><strong>Mandatory Verification:</strong> Reconcile every ITC entry with your GSTR-2B before filing GSTR-3B. Claimed ITC not appearing in GSTR-2B will be disallowed under Rule 37A with 18\u201324% interest and principal reversal. Download GSTR-2B from GST portal (Returns \u2192 GSTR-2B).</div></div></div>';
+
+  el.innerHTML = html;
+}
+
+// =============================================
+// COMPLIANCE SCORECARD (Section 6)
+// =============================================
+function updateScorecard(p) {
+  const pts = { reg:0, einv:0, freq:0, itc:0, deadline:0 };
+  const notes = {};
+  const labels = {
+    reg: 'Registration Status',
+    einv: 'E-Invoice Compliance',
+    freq: 'Filing Frequency',
+    itc: 'ITC Risk Management',
+    deadline: 'Deadline Adherence'
+  };
+
+  // Registration (20 pts)
+  if (p.gstinValid) { pts.reg = 20; notes.reg = 'Valid GSTIN confirmed \u2713'; }
+  else if (p.gstin.length === 15) { pts.reg = 5; notes.reg = 'Invalid GSTIN format \u2014 verify immediately'; }
+  else if (!p.turnover) { pts.reg = 10; notes.reg = 'Complete profile to assess registration'; }
+  else if (['below20L','20L-40L'].includes(p.turnover)) { pts.reg = 18; notes.reg = 'Below threshold \u2014 registration may be optional'; }
+  else { pts.reg = p.gstin ? 12 : 5; notes.reg = p.gstin ? 'Enter valid 15-digit GSTIN for full score' : 'Missing GSTIN \u2014 enter to verify'; }
+
+  // E-Invoice (20 pts)
+  const eInvMand = ['5Cr-10Cr','above10Cr'].includes(p.turnover);
+  if (!p.turnover) { pts.einv = 10; notes.einv = 'Complete profile to assess e-invoice status'; }
+  else if (eInvMand) { pts.einv = 8; notes.einv = '\u26A0 E-invoice mandatory \u2014 ensure IRP integration'; }
+  else { pts.einv = 20; notes.einv = 'Below e-invoice threshold \u2014 no action needed'; }
+
+  // Filing Frequency (20 pts)
+  const highTurn = ['5Cr-10Cr','above10Cr'].includes(p.turnover);
+  if (!p.filingFreq) { pts.freq = 10; notes.freq = 'Select your filing frequency'; }
+  else if (highTurn && p.filingFreq === 'quarterly') { pts.freq = 3; notes.freq = '\u{1F6A8} Above \u20B95Cr must file monthly \u2014 change now!'; }
+  else { pts.freq = 20; notes.freq = p.filingFreq === 'quarterly' ? 'QRMP scheme \u2014 appropriate for your turnover' : 'Monthly filing \u2014 fully compliant'; }
+
+  // ITC Risk (20 pts)
+  const rows = document.querySelectorAll('#itcTableBody tr');
+  let highRisk = 0;
+  rows.forEach(function(r) { if (r.querySelector('.badge-red')) highRisk++; });
+  if (!rows.length) { pts.itc = 15; notes.itc = 'Add ITC entries in Section 5 for detailed score'; }
+  else if (highRisk === 0) { pts.itc = 20; notes.itc = 'No high-risk ITC claims detected \u2713'; }
+  else { pts.itc = Math.max(0, 20 - highRisk * 5); notes.itc = highRisk + ' high-risk ITC entries \u2014 review before filing'; }
+
+  // Deadline Adherence (20 pts)
+  const dl = buildDeadlines(p.filingFreq || 'monthly', p.state);
+  const imminent = dl.filter(function(d) { const days = daysBetween(TODAY, d.date); return days >= 0 && days <= 3; });
+  if (imminent.length > 2) { pts.deadline = 6; notes.deadline = '\u{1F6A8} ' + imminent.length + ' deadlines within 3 days \u2014 act now!'; }
+  else if (imminent.length > 0) { pts.deadline = 13; notes.deadline = imminent.length + ' deadline(s) within 3 days \u2014 file soon'; }
+  else { pts.deadline = 20; notes.deadline = 'No immediate deadline pressure \u2713'; }
+
+  const total = pts.reg + pts.einv + pts.freq + pts.itc + pts.deadline;
+
+  // Chart
+  renderScoreChart(total);
+
+  // Score display
+  const scoreColor = total >= 80 ? 'var(--green)' : total >= 50 ? 'var(--yellow)' : 'var(--red)';
+  document.getElementById('scoreNum').textContent = total;
+  document.getElementById('scoreNum').style.color = scoreColor;
+
+  // Badge
+  let statusText, badgeCls;
+  if (total >= 80) { statusText = '\u2705 Compliant'; badgeCls = 'badge-green'; }
+  else if (total >= 50) { statusText = '\u26A0 At Risk'; badgeCls = 'badge-yellow'; }
+  else { statusText = '\u{1F6A8} Critical'; badgeCls = 'badge-red'; }
+  document.getElementById('scoreBadge').innerHTML = '<span class="badge ' + badgeCls + '" style="font-size:0.9rem;padding:0.4rem 1rem;">' + statusText + '</span><span style="font-size:0.78rem;color:var(--muted);margin-left:0.75rem;">Overall Score: ' + total + ' / 100</span>';
+
+  // Score items
+  const keys = ['reg','einv','freq','itc','deadline'];
+  document.getElementById('scoreItems').innerHTML = keys.map(function(k) {
+    const pVal = pts[k];
+    const barColor = pVal >= 16 ? 'var(--green)' : pVal >= 10 ? 'var(--yellow)' : 'var(--red)';
+    return '<div class="score-item"><div class="score-item-label"><div>' + labels[k] + '</div><div style="font-size:0.7rem;color:var(--muted);margin-top:2px;">' + notes[k] + '</div></div><div style="min-width:90px;"><div style="display:flex;justify-content:space-between;font-size:0.72rem;margin-bottom:3px;"><span style="color:var(--muted)">0</span><span style="font-weight:700;color:' + barColor + '">' + pVal + '/20</span></div><div class="score-bar-wrap"><div class="score-bar" style="width:' + (pVal/20*100) + '%;background:' + barColor + ';"></div></div></div></div>';
+  }).join('');
+
+  // Priority actions
+  const actions = [];
+  if (pts.reg < 15) actions.push('Enter your valid 15-digit GSTIN in Business Profile. A missing or invalid GSTIN is the single biggest compliance risk for your business.');
+  if (pts.einv < 15 && eInvMand) actions.push('Register on the IRP portal immediately for e-invoice compliance. Configure your billing software to generate IRN for every B2B invoice.');
+  if (pts.freq < 10) actions.push(highTurn ? 'URGENT: Switch to monthly filing. Turnover above \u20B95 Crore mandates monthly GSTR-1 and GSTR-3B \u2014 quarterly filing attracts scrutiny and penalties.' : 'Select appropriate filing frequency in Business Profile to update your compliance score.');
+  if (pts.itc < 15 && rows.length) actions.push('Reconcile all ' + highRisk + ' high-risk ITC entries against your GSTR-2B before filing GSTR-3B. Disallowed ITC attracts 18\u201324% interest plus full reversal.');
+  if (pts.deadline < 13) actions.push('URGENT: ' + imminent.length + ' GST return deadline(s) due within 3 days. File immediately to avoid \u20B950/day late fee and 18% interest on outstanding tax liability.');
+  if (!actions.length) actions.push('Excellent compliance posture! Maintain this standard with timely filings and monthly GSTR-2B reconciliation for all ITC claims.');
+  if (actions.length < 2) actions.push('Set calendar reminders 7 days before each filing deadline. Consider a GST compliance management software for automated alerts.');
+  if (actions.length < 3) actions.push('Review your ITC claims monthly against GSTR-2B and reconcile discrepancies before the 20th of each month to avoid last-minute rush.');
+
+  document.getElementById('actionsList').innerHTML = actions.slice(0,3).map(function(a, i) {
+    return '<div class="action-item"><div class="action-num">' + (i+1) + '</div><div class="action-text">' + a + '</div></div>';
+  }).join('');
+}
+
+function renderScoreChart(score) {
+  const ctx = document.getElementById('scoreChart').getContext('2d');
+  const rem = 100 - score;
+  const color = score >= 80 ? '#10b981' : score >= 50 ? '#f59e0b' : '#ef4444';
+
+  if (scoreChartInstance) {
+    scoreChartInstance.data.datasets[0].data = [score, rem];
+    scoreChartInstance.data.datasets[0].backgroundColor = [color, '#1e293b'];
+    scoreChartInstance.update('active');
+    return;
+  }
+
+  scoreChartInstance = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      datasets: [{
+        data: [score, rem],
+        backgroundColor: [color, '#1e293b'],
+        borderColor: ['transparent', 'transparent'],
+        borderWidth: 0,
+        hoverOffset: 0
+      }]
+    },
+    options: {
+      cutout: '74%',
+      responsive: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false }
+      },
+      animation: { animateRotate: true, duration: 900, easing: 'easeInOutQuart' }
+    }
+  });
+}
+
+// =============================================
+// NAVIGATION
+// =============================================
+function showSection(idx) {
+  document.querySelectorAll('.section-panel').forEach(function(p, i) { p.classList.toggle('active', i === idx); });
+  document.querySelectorAll('.nav-tab').forEach(function(t, i) { t.classList.toggle('active', i === idx); });
+  if (idx === 5) { setTimeout(function() { updateScorecard(getProfile()); }, 50); }
+  if (idx === 2) { updateDeadlines(getProfile()); }
+}
+
+// =============================================
+// EXPORT
+// =============================================
+function exportReport() {
+  var panels = document.querySelectorAll('.section-panel');
+  panels.forEach(function(p) { p.style.display = 'block'; });
+  var title = document.title;
+  var biz = document.getElementById('bizName').value || 'Business';
+  document.title = 'GST Health Report \u2014 ' + biz + ' \u2014 ' + fmtDate(TODAY);
+  window.print();
+  document.title = title;
+  var activeIdx = 0;
+  document.querySelectorAll('.nav-tab').forEach(function(t, i) { if (t.classList.contains('active')) activeIdx = i; });
+  panels.forEach(function(p, i) { p.style.display = ''; p.classList.toggle('active', i === activeIdx); });
+}
+
+// =============================================
+// INIT
+// =============================================
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('penFilingDate').value = '2026-03-27';
+  addITCRow();
+  updateDeadlines({ filingFreq: 'monthly', state: '' });
+  updateSidebarDeadlines({ filingFreq: 'monthly', state: '' });
+  setTimeout(function() {
+    renderScoreChart(0);
+    updateScorecard(getProfile());
+  }, 300);
+});
+</script>
+</body>
+</html>
